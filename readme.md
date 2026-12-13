@@ -2,6 +2,8 @@
 
 An entirely frontend-based web interface for controlling Philips Hue lights. The browser talks directly to your Hue Bridge; there is no application server or backend.
 
+![Hue Control interface preview](assets/hue-control-preview.png)
+
 GitHub Actions uses Node.js only at build time to package the static files into `dist/`, then deploys them to GitHub Pages when changes are pushed to `main`. No Node.js process runs when using the deployed site. Enable GitHub Pages in the repository settings and select **GitHub Actions** as the build and deployment source.
 
 ## Build
