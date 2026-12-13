@@ -1,21 +1,16 @@
-.gradle
+# Node dependencies and generated output
+node_modules/
 build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### IntelliJ IDEA ###
-.idea/**
-*.iws
-*.iml
-*.ipr
+dist/
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
 
-
-### VS Code ###
+# Editor settings
+.idea/
 .vscode/
+*.iml
 
-### Mac OS ###
+# Local Hue Bridge credentials
+settings.cfg
+
+# OS metadata
 .DS_Store

@@ -1,0 +1,12 @@
+{
+  "name": "hue-control-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight browser-based Philips Hue light controller",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
