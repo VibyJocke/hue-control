@@ -1,5 +1,6 @@
 (() => {
   const params = new URLSearchParams(window.location.search);
+  const hasConnectionParams = Boolean(params.get("hueIp")?.trim() && params.get("username")?.trim());
   const bridgeInput = document.querySelector("#bridge-input");
   const usernameInput = document.querySelector("#username-input");
   const connectionForm = document.querySelector("#connection-form");
@@ -299,4 +300,24 @@
     bridge = { address: params.get("hueIp").trim(), username: params.get("username").trim() };
     if (bridge.address && bridge.username) void loadDashboard();
   }
+
+  let wasHidden = document.visibilityState === "hidden";
+  let lastResumeReconnect = 0;
+  function reconnectOnResume() {
+    if (!hasConnectionParams || !bridge) return;
+    const now = Date.now();
+    if (now - lastResumeReconnect < 1000) return;
+    lastResumeReconnect = now;
+    void loadDashboard();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    const isHidden = document.visibilityState === "hidden";
+    if (wasHidden && !isHidden) reconnectOnResume();
+    wasHidden = isHidden;
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) reconnectOnResume();
+  });
 })();
